@@ -1,0 +1,121 @@
+mutation CreateDemoData @transaction @auth(level: PUBLIC, insecureReason: "This is a seed mutation and is safe to be publicly exposed.") {
+  user_insertMany(data: [
+    {
+      id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      displayName: "Alice Smith",
+      email: "alice@example.com",
+      profilePictureUrl: "https://example.com/alice.jpg",
+      createdAt: "2023-10-27T10:00:00Z"
+    },
+    {
+      id: "b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e",
+      displayName: "Bob Johnson",
+      email: "bob@example.com",
+      profilePictureUrl: "https://example.com/bob.jpg",
+      createdAt: "2023-10-27T10:05:00Z"
+    }
+  ])
+  photo_insertMany(data: [
+    {
+      id: "c2d3e4f5-a6b7-c8d9-e0f1-a2b3c4d5e6f7",
+      userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      imageUrl: "https://example.com/photo1.jpg",
+      title: "Sunset over the mountains",
+      description: "A beautiful sunset captured during my hike.",
+      uploadLocation: "Mountain Trail",
+      createdAt: "2023-10-27T10:10:00Z"
+    },
+    {
+      id: "d3e4f5a6-b7c8-d9e0-f1a2-b3c4d5e6f7a8",
+      userId: "b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e",
+      imageUrl: "https://example.com/photo2.jpg",
+      title: "Cityscape at night",
+      description: "The vibrant lights of the city after dark.",
+      uploadLocation: "Downtown",
+      createdAt: "2023-10-27T10:15:00Z"
+    },
+    {
+      id: "e4f5a6b7-c8d9-e0f1-a2b3-c4d5e6f7a8b9",
+      userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      imageUrl: "https://example.com/photo3.jpg",
+      title: "Forest waterfall",
+      description: "A serene waterfall deep within the forest.",
+      uploadLocation: "Enchanted Forest",
+      createdAt: "2023-10-27T10:20:00Z"
+    }
+  ])
+  album_insertMany(data: [
+    {
+      id: "f5a6b7c8-d9e0-f1a2-b3c4-d5e6f7a8b9c0",
+      userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      name: "Nature's Beauty",
+      isPublic: true,
+      description: "Collection of nature photographs.",
+      coverPhotoId: "c2d3e4f5-a6b7-c8d9-e0f1-a2b3c4d5e6f7",
+      createdAt: "2023-10-27T10:25:00Z",
+      updatedAt: "2023-10-27T10:25:00Z"
+    },
+    {
+      id: "a6b7c8d9-e0f1-a2b3-c4d5-e6f7a8b9c0d1",
+      userId: "b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e",
+      name: "Urban Vibes",
+      isPublic: false,
+      description: "City photos from various trips.",
+      coverPhotoId: "d3e4f5a6-b7c8-d9e0-f1a2-b3c4d5e6f7a8",
+      createdAt: "2023-10-27T10:30:00Z",
+      updatedAt: "2023-10-27T10:30:00Z"
+    }
+  ])
+  albumPhoto_insertMany(data: [
+    {
+      albumId: "f5a6b7c8-d9e0-f1a2-b3c4-d5e6f7a8b9c0",
+      photoId: "c2d3e4f5-a6b7-c8d9-e0f1-a2b3c4d5e6f7",
+      addedAt: "2023-10-27T10:35:00Z"
+    },
+    {
+      albumId: "f5a6b7c8-d9e0-f1a2-b3c4-d5e6f7a8b9c0",
+      photoId: "e4f5a6b7-c8d9-e0f1-a2b3-c4d5e6f7a8b9",
+      addedAt: "2023-10-27T10:36:00Z"
+    },
+    {
+      albumId: "a6b7c8d9-e0f1-a2b3-c4d5-e6f7a8b9c0d1",
+      photoId: "d3e4f5a6-b7c8-d9e0-f1a2-b3c4d5e6f7a8",
+      addedAt: "2023-10-27T10:37:00Z"
+    }
+  ])
+  comment_insertMany(data: [
+    {
+      id: "b7c8d9e0-f1a2-b3c4-d5e6-f7a8b9c0d1e2",
+      userId: "b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e",
+      photoId: "c2d3e4f5-a6b7-c8d9-e0f1-a2b3c4d5e6f7",
+      text: "Absolutely stunning photo!",
+      createdAt: "2023-10-27T10:40:00Z",
+      updatedAt: "2023-10-27T10:40:00Z"
+    },
+    {
+      id: "c8d9e0f1-a2b3-c4d5-e6f7-a8b9c0d1e2f3",
+      userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      photoId: "d3e4f5a6-b7c8-d9e0-f1a2-b3c4d5e6f7a8",
+      text: "Love the lights!",
+      createdAt: "2023-10-27T10:41:00Z",
+      updatedAt: "2023-10-27T10:41:00Z"
+    }
+  ])
+  like_insertMany(data: [
+    {
+      userId: "b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e",
+      photoId: "c2d3e4f5-a6b7-c8d9-e0f1-a2b3c4d5e6f7",
+      createdAt: "2023-10-27T10:45:00Z"
+    },
+    {
+      userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      photoId: "d3e4f5a6-b7c8-d9e0-f1a2-b3c4d5e6f7a8",
+      createdAt: "2023-10-27T10:46:00Z"
+    },
+    {
+      userId: "b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e",
+      photoId: "e4f5a6b7-c8d9-e0f1-a2b3-c4d5e6f7a8b9",
+      createdAt: "2023-10-27T10:47:00Z"
+    }
+  ])
+}

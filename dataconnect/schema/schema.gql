@@ -1,0 +1,45 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  profilePictureUrl: String
+}
+
+type Photo @table {
+  user: User!
+  imageUrl: String!
+  createdAt: Timestamp!
+  title: String
+  description: String
+  uploadLocation: String
+}
+
+type Album @table {
+  user: User!
+  name: String!
+  isPublic: Boolean!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  description: String
+  coverPhoto: Photo
+}
+
+type AlbumPhoto @table(key: ["album", "photo"]) {
+  album: Album!
+  photo: Photo!
+  addedAt: Timestamp!
+}
+
+type Comment @table {
+  user: User!
+  photo: Photo!
+  text: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+}
+
+type Like @table(key: ["user", "photo"]) {
+  user: User!
+  photo: Photo!
+  createdAt: Timestamp!
+}

@@ -1,0 +1,71 @@
+# Operation 1: Create a new user account
+mutation CreateUserAccount($displayName: String!, $email: String, $profilePictureUrl: String) @auth(level: PUBLIC, insecureReason: "Creating a new user account is safe for public access.") {
+  user_insert(data: {
+    id_expr: "uuidV4()",
+    displayName: $displayName,
+    email: $email,
+    profilePictureUrl: $profilePictureUrl,
+    createdAt_expr: "request.time"
+  }) {
+    id
+  }
+}
+
+# Operation 2: Get a user's albums
+query GetUserAlbums($userId: UUID!) @auth(expr: "auth.uid == vars.userId", insecureReason: "Users should only be able to view their own albums.") {
+  albums(where: {userId: {eq: $userId}}, orderBy: [{createdAt: DESC}]) {
+    id
+    name
+    description
+    isPublic
+    createdAt
+    coverPhoto {
+      id
+      imageUrl
+    }
+  }
+}
+
+# Operation 3: Add a photo to an album
+mutation AddPhotoToAlbum($albumId: UUID!, $photoId: UUID!) @auth(level: USER) {
+  albumPhoto_insert(data: {
+    albumId: $albumId,
+    photoId: $photoId,
+    addedAt_expr: "request.time"
+  }) {
+    albumId
+    photoId
+  }
+}
+
+# Operation 4: Get a specific photo with its comments and likes
+query GetPhotoDetails($photoId: UUID!) @auth(level: PUBLIC, insecureReason: "Viewing photo details is safe for public access.") {
+  photo(id: $photoId) {
+    id
+    imageUrl
+    title
+    description
+    uploadLocation
+    createdAt
+    user {
+      id
+      displayName
+      profilePictureUrl
+    }
+    comments_on_photo(orderBy: [{createdAt: ASC}]) {
+      id
+      text
+      createdAt
+      user {
+        id
+        displayName
+      }
+    }
+    likes_on_photo {
+      user {
+        id
+        displayName
+      }
+    }
+  }
+}
